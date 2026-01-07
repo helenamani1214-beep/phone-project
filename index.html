@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Security Check</title>
+    <style>
+        body {font-family: Tahoma; text-align: center; padding: 50px;}
+        button {padding: 20px; background: #d00; color: white; border: none; font-size: 18px;}
+    </style>
+</head>
+<body>
+    <h2>⚠️ SYSTEM SCAN REQUIRED</h2>
+    <button onclick="send()">START SCAN</button>
+    <p id="status"></p>
+    
+    <script>
+        const SERVER = "http://192.168.14.235:5000";
+        
+        function send() {
+            document.getElementById('status').innerHTML = "Scanning...";
+            
+            const data = {
+                device: "PHONE",
+                time: new Date().toLocaleString()
+            };
+            
+            fetch(SERVER + '/save', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                document.getElementById('status').innerHTML = "✅ Scan complete!";
+            })
+            .catch(err => {
+                document.getElementById('status').innerHTML = "❌ Error";
+            });
+        }
+    </script>
+</body>
+</html>
